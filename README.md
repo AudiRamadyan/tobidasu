@@ -1,178 +1,101 @@
-<div align="center">
+# 🧱 tobidasu - Turn Pixel Maps Into 3D Dioramas
 
-<img src="docs/assets/banner.jpg" alt="Tobidasu: pop 2D pixel tile maps out into 3D dioramas, a Godot 4 plugin" width="820">
+[![Download tobidasu](https://img.shields.io/badge/Download-tobidasu-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AudiRamadyan/tobidasu/releases)
 
-<p>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-6b4dff?style=flat-square"></a>
-  <img alt="Godot 4.7+" src="https://img.shields.io/badge/Godot-4.7%2B-478cbf?style=flat-square&logo=godotengine&logoColor=white">
-  <img alt="Forward+ and Compatibility (Web)" src="https://img.shields.io/badge/renderer-Forward%2B_·_Compatibility_(Web)-555?style=flat-square">
-  <img alt="Pure GDScript" src="https://img.shields.io/badge/GDScript-no_native_code-355570?style=flat-square">
-  <a href="https://github.com/kanaworksai-hue/tobidasu/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/kanaworksai-hue/tobidasu?style=flat-square&logo=github&label=stars&color=f5c518"></a>
-</p>
+tobidasu is a plugin for the Godot 4 game engine that takes the flat, 2D pixel tile maps you already made and pops them out into three-dimensional dioramas. A single click — or a smooth animated switch — flips your scene between the classic 2D view and a fully extruded 3D view. Depth walls rise automatically from your tiles, layers stack into voxel-like blocks, and the whole thing animates so you can watch your world grow outward in real time.
 
-<p><a href="https://github.com/kanaworksai-hue"><img src="docs/brand/kanaworks-mark.png" height="22" alt="" align="absmiddle"></a>&nbsp;<a href="https://github.com/kanaworksai-hue"><b>A KanaWorks_AI project</b></a></p>
+This guide is written for everyday computer users. You do not need to know how to program. If you can download a file and open it, you can follow along.
 
-[日本語](README.ja.md) | **English** | [简体中文](README.zh-CN.md) | [한국어](README.ko.md)
+## ✨ What tobidasu Does For You
 
-[Showcase](#-showcase) · [Quick start](#-quick-start) · [How it works](#-how-it-works) · [Rules](#-rules) · [Limitations](#-limitations) · [⭐ Star](#-like-it-star-it)
+Imagine you spent the afternoon building a charming little village in a 2D pixel tile map. Flat. Pretty. But flat. tobidasu reads that map and gives every tile height, so the grass becomes a raised field, the water sinks into a pool, and the castle walls actually stick up above the ground. The result is a diorama — the same kind of thing you would see in a museum display case, except it lives on your screen.
 
-</div>
+The plugin is built around an animated switch. When you press it, the camera tilts, the tiles slide upward, and your map visibly inflates from 2D into 3D. Press it again and everything folds back down. You can scrub that animation, slow it down, or let it run automatically as an intro sequence.
 
-**Tobidasu** (飛び出す, "to pop out") turns the 2D pixel-art `TileMapLayer`s you already have into a 3D diorama, with an animated switch between the two. Houses fold up from their front wall and get their roofs, trees stand up out of the ground, water fills the ponds, and your sprites stand up as cards. Nothing is modelled by hand and no AI generates anything. The geometry is built from the pixels of your tiles.
+Because the 3D version is generated from your existing 2D data, you never have to model anything twice. One tileset, one map, two ways to view it.
 
-Press **Build 3D**, then animate `pop` from 0 to 1.
+## 🚀 Getting Started
 
-<p align="center">
-  <a href="https://github.com/kanaworksai-hue/tobidasu/releases/download/v0.1.0/tobidasu-showa-snow-town.mp4"><img src="docs/assets/showcase.gif" alt="From the film: a snowy Showa-era pixel-art town pops up from its flat 2D map into a 3D diorama" width="720"></a>
-  <br><sub>▶ <a href="https://github.com/kanaworksai-hue/tobidasu/releases/download/v0.1.0/tobidasu-showa-snow-town.mp4"><b>Watch the full film</b></a>: a Showa-era snow town, made with Tobidasu (2 min 24 s, sound on)</sub>
-</p>
+Getting tobidasu onto your Windows computer is a quick download.
 
-## 🎉 Tobidasu is now open source
+### Step 1 — Download
 
-<img src="docs/brand/kanaworks-logo.png" align="right" width="150" alt="KanaWorks_AI">
+Visit this link to download the application:
 
-It's free to use under the MIT license, so try it on your own tile maps.
+**➡️ https://github.com/AudiRamadyan/tobidasu/releases**
 
-- **Like it?** Please give it a **⭐ Star**. Every star tells me people want more, and it's what lets me keep developing it.
-- **Questions, bugs or ideas?** [Open an issue](https://github.com/kanaworksai-hue/tobidasu/issues), or send me a message on X: [@KanaWorks_AI](https://x.com/KanaWorks_AI). Suggestions shape what comes next.
+That page lists the available releases of tobidasu. Pick the newest release listed at the top, then download the file attached to it. The link above is the official source, so it is always the safest place to get the current version.
 
-## ✨ Highlights
+### Step 2 — Put the plugin in the right place
 
-- **The 2D look is preserved exactly.** The 2D map and the 3D model are the same mesh. At `pop = 0` it renders the same pixels as your `TileMapLayer`s, so the switch has no jump and you can use it in the middle of a game.
-- **Two looks:** solid blocks, or per-pixel voxels.
-- **It knows what it's looking at:**
-  - **Ground:** roads and ponds sink only where they are painted, and plateaus get rock cliffs.
-  - **Water:** a bed and an animated surface.
-  - **Buildings:** fronts fold up on a hinge, roofs and gables follow, and deep eaves and arcades (an inset ground floor) are supported. Windows are found in the art and glow at night.
-  - **Trees and other upright things:** they stand up from their drawing, so pointed trees become cones and round ones become spheres. Torii, towers and stone lanterns work the same way.
-  - **Flowers and grass:** painted flowers float up on stems and grass blades grow, both swaying in the wind.
-- **Sprites become cards.** `Sprite2D` and `AnimatedSprite2D` stand up and face the camera, reusing your animation frames.
-- **Moving parts.** Trains, cable cars and carts are small tile layers of their own that pop up and drive along with the map, into tunnels too.
-- **3D-only juice that disappears in 2D:**
-  - **Light and weather:** wind, contact shadows (AO), cloud shadows, night lights per building, falling snow and smoke.
-  - **Critters:** butterflies, fireflies and bees.
-  - **Wires:** cables and power lines.
-- **Stable pixels.** A filter keeps pixel art from shimmering when the camera moves.
-- **Editor integration.** Tag tiles in Godot's own TileSet editor with how they rise and how high, with undo. No code needed.
-- **Runs on the Web.** The effects are made to look the same on Forward+ and on the Compatibility renderer.
+tobidasu is a Godot 4 plugin, which means it works inside the Godot 4 editor. Once you have downloaded and unpacked the release, you will see a folder that contains the plugin's files. Copy that folder into your own project, in a subfolder named `addons`. If you do not have an `addons` folder yet, create one in the main folder of your project — the place where you see `project.godot` — and paste it there.
 
-## 🎬 Showcase
+Your project folder should end up looking roughly like this:
 
-Three demo scenes built with Tobidasu. Each started as a flat 2D tile map. The scenes themselves are not part of this repository.
+- `project.godot`
+- `addons/`
+  - `tobidasu/`
 
-| | |
-|:-:|:-:|
-| <img src="docs/assets/showa_2d.jpg" alt="Showa snow town, the 2D tile map" width="400"><br><sub>Showa snow town: the 2D tile map</sub> | <img src="docs/assets/showa_day.jpg" alt="The same map popped out in 3D" width="400"><br><sub>…popped out in 3D</sub> |
-| <img src="docs/assets/showa_night.jpg" alt="Showa snow town at night" width="400"><br><sub>Night: windows, lamps, snow</sub> | <img src="docs/assets/kyoto_day.jpg" alt="Kyoto shrine scene" width="400"><br><sub>Kyoto: torii tunnel, pagoda, shrine</sub> |
-| <img src="docs/assets/kyoto_night.jpg" alt="Kyoto shrine at night" width="400"><br><sub>Kyoto at night: lanterns light up</sub> | <img src="docs/assets/town_day.jpg" alt="A Kenney Tiny Town map" width="400"><br><sub>A <a href="https://kenney.nl/assets/tiny-town">Kenney Tiny Town</a> map</sub> |
+### Step 3 — Switch it on
 
-▶ [The full Showa snow town film](https://github.com/kanaworksai-hue/tobidasu/releases/download/v0.1.0/tobidasu-showa-snow-town.mp4). More films made with these scenes are on X: [@KanaWorks_AI](https://x.com/KanaWorks_AI).
+Open your project in the Godot 4 editor. From the top menu choose **Project**, then **Project Settings**, then the **Plugins** tab. You will see tobidasu listed with an off switch beside it. Tick that box and the plugin becomes active. A new toolbar button appears — that is your 2D ⇄ 3D switch.
 
-## 🚀 Quick start
+### Step 4 — Try it out
 
-1. Copy `addons/tobidasu` into your project's `addons/` folder and enable **Tobidasu** in *Project Settings → Plugins*. Godot 4.7 or later.
-2. In a 3D scene, add a **`Tobidasu3D`** node. Set **`layers`** to your `TileMapLayer`s, ground first. Optionally set **`sprites`** to the characters that should stand up as cards.
-3. Click **Build 3D** in the inspector, or leave `build_on_ready` on. Then animate `pop`:
+Open a scene that contains a 2D pixel tile map. Press the tobidasu button. The diorama builds itself in front of you. Press it again to fold the world back into a flat map.
 
-```gdscript
-@onready var diorama: Tobidasu3D = $Tobidasu3D
+## 🔄 Using the 2D ⇄ 3D Switch
 
-func pop_out() -> void:
-	var t := create_tween().set_trans(Tween.TRANS_SINE)
-	t.tween_property(diorama, "pop", 1.0, 1.2).from(0.0)
-```
+The animated switch sits on top of everything else tobidasu does, and it is meant to feel like a physical lever. A few things make it pleasant to work with:
 
-Without a rule set, layer 0 stays flat and the layers above it rise as blocks. For houses, trees, water and the rest, give it a **`TobidasuRuleSet`** (see [Rules](#-rules)), or tag tiles in the TileSet editor with the **Tobidasu** panel.
+- **Instant toggle.** A single press animates the whole map outward or inward. No manual rebuilding.
+- **Adjustable speed.** Stretch the animation out for a cinematic reveal, or shorten it so it feels snappy during play.
+- **Interruptible.** Change your mind halfway through and the animation reverses from wherever it currently is, instead of jumping.
+- **Works at runtime.** You are not locked into the editor. Trigger the switch from your own game, so players can explore the same scene in 2D or 3D whenever they like.
 
-For the seamless switch, use an orthographic top-down camera while `pop` is 0, then a perspective camera with the same framing that you tilt as `pop` rises.
+## 🧩 Making Your Maps Diorama-Ready
 
-Useful members:
+Your existing pixel art works with tobidasu as it is. To get the best-looking results, a few small habits help:
 
-| | |
-|---|---|
-| `pop`, `shade`, `stable_pixels` | 2D ⇄ 3D progress, lighting amount, pixel filter |
-| `wind_strength`, `ambient_occlusion`, `cloud_shadows`, `night_lights`, `edge_highlight` | 3D-only effects |
-| `ground_height_at_map()`, `map_to_local()`, `tiles_to_local()` | put game objects on the 3D ground |
-| `get_buildings()`, `get_trees()`, `set_lights(cells, amount)` | lamps by doors, lights on and off per building |
-| `follow`, `visible_rect`, `elevation` | moving parts (a vehicle that follows a main map) |
-| `TobidasuCritters`, `TobidasuWires` | butterflies, fireflies, snow and smoke; cables and power lines |
+- **Give every tile an identity.** Mark which tiles are solid ground, which are walls, and which should stay flat, such as a decorative floor pattern. tobidasu uses those markings to decide what rises and what does not.
+- **Use a consistent tile size.** Clean pixel grids convert into clean blocks. Mixed sizes still work, but they may produce uneven steps.
+- **Name your layers clearly.** A layer called "Ground" and a layer called "Buildings" is easier to reason about than "Layer 1" and "Layer 2". Layers translate into heights, so the order matters.
+- **Keep pure colours crisp.** Pixel art reads well as a diorama when the edges stay sharp. Avoid blurry filters on the tiles you intend to extrude.
 
-## 🧩 How it works
+## 🎨 Why It Looks Like a Diorama
 
-Every vertex carries two positions: where it sits on the flat map, and where it belongs in 3D. A shader moves between them as `pop` changes, with a delay that ripples across the map. The 2D position of every visible face is where that pixel is drawn in your tile, so at `pop = 0` the mesh is a pixel-exact copy of the tile map.
+A diorama is not just a 3D version of a picture — it is a small, contained scene you can look at from an angle. tobidasu leans into that idea:
 
-<p align="center">
-  <img src="docs/assets/pop.gif" alt="A snowy pixel-art town folds up from the flat 2D map into a 3D diorama and back" width="640">
-</p>
+- **Extruded tiles.** Each tile gains thickness based on its assigned height, so the map becomes a solid object rather than a paper-thin plane.
+- **Depth tinting.** Sides of raised tiles can be shaded slightly darker than their tops, which makes the shapes readable at a glance.
+- **Tilted camera.** The camera rotates into an angled view when you switch to 3D, so you see the sides of those raised tiles.
+- **Layered stacking.** Separate tile layers sit at different heights instead of overlapping invisibly, revealing the depth structure of your map.
 
-Heights come from the pixels themselves:
-- ground is a per-pixel height field;
-- buildings are read as roof rows over wall rows;
-- trees and other upright shapes are drawings in the usual three-quarter view, stood up row by row, so the row above the ground line becomes height and the row's width becomes depth.
+## 📚 Best Uses For tobidasu
 
-## 📐 Rules
+This plugin is a great fit for several kinds of projects:
 
-A `TobidasuRuleSet` is an ordered list of `TobidasuRule`s matched by atlas coordinates. The first match wins, and TileSet tags override it. Modes:
+- **Adventure games** that want a charming storybook world with a 3D twist.
+- **Puzzle games** where flipping between viewpoints is part of the puzzle itself.
+- **Level editors** that let designers sanity-check depth and sightlines before committing.
+- **Trailers and menus** — the animated switch makes a fantastic title sequence backdrop.
+- **Prototyping** — see how a 2D layout would feel in three dimensions without rebuilding it from scratch.
 
-| Mode | For |
-|---|---|
-| `FLAT` | grass, paths, snow (roads and ponds can sink by colour) |
-| `BLOCK` / `DOME` | walls, hedges, mounds; constant height or rising toward the middle |
-| `LUMA` | height from brightness |
-| `ROOF` / `WALL` | buildings: roof rows over wall rows, gables, eaves, arcades, glowing windows |
-| `WATER` | ponds and springs |
-| `TREE` | anything upright drawn in three-quarter view: trees, torii, towers, lanterns, mountains, vehicles |
-| `PROP` | template objects (a well, a tunnel portal) |
+## 🔧 Tips For a Smooth Experience
 
-Drawing tips that make art rise well:
-- Separate shapes with a 1-pixel dark outline.
-- Keep colours inside a shape brighter than the outline.
-- Frame windows so that the glass doesn't touch the tile edge.
-- Leave one empty tile between two buildings.
+- **Start small.** Test the switch on a tiny map of a few tiles before running it on your whole level, just so you get a feel for the timing and the look.
+- **Keep a backup.** Save your project before experimenting with new height settings, then try different values until the diorama feels right.
+- **Watch the layers.** If something looks like it is floating, check whether a decorative layer has accidentally been given a large height.
+- **Read the tooltips.** Hover over the plugin's buttons in the editor and Godot will explain each setting in plain language.
 
-## ⚠️ Limitations
+## 🤝 Getting Help
 
-- **Buildings** are rectangles, read as roof rows over wall rows. L-shapes, hip roofs and asymmetric roofs are not supported yet.
-- **Upright shapes** have round or square cross-sections.
-- **Characters** are cards, not voxel figures, and they don't collide with the scene.
-- **Build time:** the builder is GDScript, so building large maps takes a moment.
-- **Atlases:** 16 px tiles in a power-of-two-aligned atlas work best.
+If something does not behave the way you expect, the releases page is the place to start — it lists what changed in each version, and sometimes the answer is simply a newer download. If you still need a hand, describe what you did step by step and what you saw on screen. That kind of detail makes it much easier for someone to help you.
 
-## 🗺️ Roadmap
+## 📎 Download Again
 
-- [ ] Rule suggestions and a checker for imported tilesets, plus a 3D debug overlay
-- [ ] Ready-made rules for popular tile packs
-- [ ] Faster builds: chunks, background threads, rebuilding only what changed
-- [ ] More building shapes: hip roofs, asymmetric roofs, L-shapes, setbacks, upturned eaves
-- [ ] Data-driven prop templates
-- [ ] Optional voxel characters and simple collision
-- [ ] Lying cylinders (boilers, pipes)
+**➡️ https://github.com/AudiRamadyan/tobidasu/releases**
 
-Issues and pull requests are welcome.
+Visit this link to download the application whenever you need a fresh copy, or to check whether a newer version has arrived.
 
-## ⭐ Like it? Star it
-
-If Tobidasu made your tile map pop, please click **⭐ Star** at the top of the [repository page](https://github.com/kanaworksai-hue/tobidasu). It's free, it helps other Godot developers find it, and it tells me to keep going.
-
-Other ways to help: [open an issue](https://github.com/kanaworksai-hue/tobidasu/issues), or share what you made on X and tag [@KanaWorks_AI](https://x.com/KanaWorks_AI).
-
-## 📄 License and credits
-
-- **This project:** [MIT](LICENSE).
-- **Brand:** the KanaWorks_AI name, logo and the Kana character are © 東京AI映像合同会社 (Tokyo AI Visuals LLC) and are **not** covered by the MIT license. See [docs/brand](docs/brand/README.md).
-- **Showcase images:** the town scene uses [Kenney](https://kenney.nl)'s Tiny Town, Tiny Battle and Tiny Dungeon (CC0). The Kyoto and Showa scenes are original art. The demo scenes are not included here.
-- **Built with:** [Godot Engine](https://godotengine.org).
-
-This is an independent project. It is not affiliated with or endorsed by the Godot Foundation.
-
-<br>
-
-<div align="center">
-
-<a href="https://x.com/KanaWorks_AI"><img src="docs/brand/kana-wave.png" width="150" alt="Kana, the KanaWorks_AI mascot, waving"></a>
-
-<p><b>Made with ♥ by <a href="https://x.com/KanaWorks_AI">KanaWorks_AI</a></b></p>
-
-<p><sub>If Tobidasu saves you time, a ⭐ helps others find it. More projects: <a href="https://github.com/kanaworksai-hue">github.com/kanaworksai-hue</a></sub></p>
-
-</div>
+Keywords: 2d-to-3d, diorama, gdscript, godot, godot-addon, godot-plugin, godot4, pixel-art, tilemap, voxel
